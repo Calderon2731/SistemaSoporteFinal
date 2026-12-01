@@ -105,6 +105,13 @@ Content-Type: application/json
 
 { "correo": "agente@soporte.local", "password": "Soporte2026!" }
 
+### Login como Supervisor
+# @name loginSupervisor
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{ "correo": "supervisor@soporte.local", "password": "Soporte2026!" }
+
 ### Password incorrecta: 401 con el mismo mensaje que un correo inexistente
 POST {{host}}/api/auth/login
 Content-Type: application/json
@@ -121,3 +128,31 @@ Authorization: Bearer {{loginAdmin.response.body.$.token}}
 ### Borrar cliente con token de Agente: 403. Con el de Admin: 204 (o 404/409 según el cliente).
 DELETE {{host}}/api/clientes/1
 Authorization: Bearer {{loginAgente.response.body.$.token}}
+
+### ===== PRÁCTICA 4: ROL SUPERVISOR EN PUT /api/clientes/{id} =====
+### 1) Actualizar cliente sin token -> 401 Unauthorized
+PUT {{host}}/api/clientes/1
+Content-Type: application/json
+
+{ "nombre": "Ana Pérez", "correo": "ana@ejemplo.com", "telefono": "88880001", "empresa": "Café Aurora" }
+
+### 2) Actualizar cliente con token de Agente -> 403 Forbidden
+PUT {{host}}/api/clientes/1
+Content-Type: application/json
+Authorization: Bearer {{loginAgente.response.body.$.token}}
+
+{ "nombre": "Ana Pérez", "correo": "ana@ejemplo.com", "telefono": "88880001", "empresa": "Café Aurora" }
+
+### 3) Actualizar cliente con token de Supervisor -> 204 No Content (o 404 si no existe)
+PUT {{host}}/api/clientes/1
+Content-Type: application/json
+Authorization: Bearer {{loginSupervisor.response.body.$.token}}
+
+{ "nombre": "Ana Pérez", "correo": "ana@ejemplo.com", "telefono": "88880001", "empresa": "Café Aurora" }
+
+### 4) Actualizar cliente con token de Admin -> 204 No Content (o 404 si no existe)
+PUT {{host}}/api/clientes/1
+Content-Type: application/json
+Authorization: Bearer {{loginAdmin.response.body.$.token}}
+
+{ "nombre": "Ana Pérez", "correo": "ana@ejemplo.com", "telefono": "88880001", "empresa": "Café Aurora" }
