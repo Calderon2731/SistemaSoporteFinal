@@ -147,3 +147,6 @@ app.MapTicketsMinimal();
 app.MapEtiquetas();
 
 app.Run();
+
+// Expone Program para pruebas de integración con WebApplicationFactory<Program>.
+public partial class Program { }
